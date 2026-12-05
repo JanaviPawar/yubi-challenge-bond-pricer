@@ -1,0 +1,39 @@
+[
+  {
+    "faceValue": 1000, "couponRate": 0.06, "frequency": "SEMI_ANNUAL",
+    "issueDate": "2024-01-15", "maturityDate": "2026-01-15",
+    "dayCount": "THIRTY_360", "businessDayConvention": "NONE",
+    "settlementDate": "2024-01-15", "yield": 0.08
+  },
+  {
+    "faceValue": 1000, "couponRate": 0.06, "frequency": "SEMI_ANNUAL",
+    "issueDate": "2024-01-15", "maturityDate": "2026-01-15",
+    "dayCount": "THIRTY_360", "businessDayConvention": "NONE",
+    "settlementDate": "2024-03-01", "yield": 0.08
+  },
+  {
+    "faceValue": 1000, "couponRate": 0.06, "frequency": "SEMI_ANNUAL",
+    "issueDate": "2024-01-15", "maturityDate": "2026-01-15",
+    "dayCount": "THIRTY_360", "businessDayConvention": "NONE",
+    "settlementDate": "2024-01-15", "cleanPrice": 100
+  },
+  {
+    "faceValue": 1000, "couponRate": 0, "frequency": "ANNUAL",
+    "issueDate": "2024-01-15", "maturityDate": "2029-01-15",
+    "dayCount": "ACT_ACT_ISDA", "businessDayConvention": "NONE",
+    "settlementDate": "2024-01-15", "yield": 0.08
+  },
+  {
+    "faceValue": 100000, "couponRate": 0.0725, "frequency": "QUARTERLY",
+    "issueDate": "2024-02-29", "maturityDate": "2027-08-31",
+    "dayCount": "ACT_360", "businessDayConvention": "FOLLOWING",
+    "settlementDate": "2024-06-15", "yield": 0.0725,
+    "holidays": ["2024-09-02"]
+  },
+  {
+    "faceValue": 1000, "couponRate": 0.01, "frequency": "SEMI_ANNUAL",
+    "issueDate": "2024-01-15", "maturityDate": "2026-01-15",
+    "dayCount": "THIRTY_360", "businessDayConvention": "NONE",
+    "settlementDate": "2024-01-15", "cleanPrice": 105
+  }
+]
