@@ -1,7 +1,11 @@
 Submission Header: Problem 1 - High-Precision Bond Pricing Engine
+
 Candidate Name: Janavi Pawar
-Institution & Roll Identifier: Vellore Institute of Technology | YOUR-ROLL-NUMBER
-GitHub Repository Link: https://github.com/YOUR-USERNAME/yubi-challenge-bond-pricer
+
+Institution & Roll Identifier: Vellore Institute of Technology | 23BCB0041
+
+GitHub Repository Link: https://github.com/JanaviPawar/yubi-challenge-bond-pricer
+
 Target Commit Hash: TODO-SHA
 
 ## 1. Problem Definition
