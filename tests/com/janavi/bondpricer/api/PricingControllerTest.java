@@ -127,4 +127,20 @@ class PricingControllerTest {
         assertEquals(400, send("/api/v1/price/batch", mapper.writeValueAsString(tooBig))
                 .getResponse().getStatus());
     }
+    @Test
+    void batchOrderIsPreservedAcrossChunkBoundaries() throws Exception {
+        for (int size : new int[] {1, 2, 13, 97, 1001}) {
+            List<PricingRequest> items = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                items.add(request(LocalDate.of(2024, 1, 15).plusDays(i % 300), BigDecimal.valueOf(100 + i, 4), null));
+            }
+            JsonNode body = json(send("/api/v1/price/batch", mapper.writeValueAsString(new BatchRequest(items))));
+            assertEquals(size, body.get("count").asInt());
+            for (int i = 0; i < size; i++) {
+                assertEquals(0, service.price(items.get(i)).dirtyPrice()
+                        .compareTo(body.get("results").get(i).get("dirtyPrice").decimalValue()),
+                        "size " + size + " item " + i);
+            }
+        }
+    }
 }

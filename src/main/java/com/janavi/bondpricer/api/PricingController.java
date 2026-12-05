@@ -1,5 +1,6 @@
 package com.janavi.bondpricer.api;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class PricingController {
 
     static final int MAX_BATCH = 10_000;
+    private static final int MAX_CHUNK = 500;
+    private static final int CHUNKS_PER_THREAD = 4;
 
     private final PricingService service;
     private final ExecutorService executor;
@@ -38,11 +41,30 @@ public class PricingController {
             throw new IllegalArgumentException("batch too large: maximum is " + MAX_BATCH + " items");
         }
 
+        List<PricingRequest> items = request.items();
+        int n = items.size();
+        int threads = Runtime.getRuntime().availableProcessors();
+        // Chunked tasks: far less scheduling and allocation overhead than one task per bond,
+        // but still at least CHUNKS_PER_THREAD tasks per thread so small batches stay parallel.
+        int chunk = Math.max(1, Math.min(MAX_CHUNK, (n + threads * CHUNKS_PER_THREAD - 1) / (threads * CHUNKS_PER_THREAD)));
+
         long start = System.nanoTime();
-        List<CompletableFuture<PricingResponse>> futures = request.items().stream()
-                .map(item -> CompletableFuture.supplyAsync(() -> service.price(item), executor))
-                .toList();
-        List<PricingResponse> results = futures.stream().map(CompletableFuture::join).toList(); // keeps input order
+        List<CompletableFuture<List<PricingResponse>>> futures = new ArrayList<>();
+        for (int from = 0; from < n; from += chunk) {
+            final int lo = from;
+            final int hi = Math.min(n, from + chunk);
+            futures.add(CompletableFuture.supplyAsync(() -> {
+                List<PricingResponse> part = new ArrayList<>(hi - lo);
+                for (int i = lo; i < hi; i++) {
+                    part.add(service.price(items.get(i)));
+                }
+                return part;
+            }, executor));
+        }
+        List<PricingResponse> results = new ArrayList<>(n);
+        for (CompletableFuture<List<PricingResponse>> f : futures) {
+            results.addAll(f.join());   // joined in submission order, so output order = input order
+        }
         long elapsedMicros = (System.nanoTime() - start) / 1_000;
 
         int succeeded = (int) results.stream().filter(PricingResponse::ok).count();
