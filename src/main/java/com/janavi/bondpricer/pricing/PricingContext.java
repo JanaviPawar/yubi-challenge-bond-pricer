@@ -52,6 +52,33 @@ public final class PricingContext {
         }
         return -sum / (frequency * r);
     }
+        /** Price, first and second derivative w.r.t. yield, and sum(PV * time in years), in a single pass. */
+    public Sensitivities sensitivities(double yield) {
+        double r = 1.0 + yield / frequency;
+        if (!(r > 0.0)) {
+            throw new IllegalArgumentException("yield must be greater than -" + frequency);
+        }
+        double step = 1.0 / r;
+        double discount = Math.pow(r, -nextCouponFraction);
+        double t = nextCouponFraction;
+        double price = 0.0;
+        double s1 = 0.0;   // sum(PV * t)
+        double s2 = 0.0;   // sum(PV * t * (t + 1))
+        for (double cf : flows) {
+            double pv = cf * discount;
+            price += pv;
+            s1 += pv * t;
+            s2 += pv * t * (t + 1.0);
+            discount *= step;
+            t += 1.0;
+        }
+        double f = frequency;
+        return new Sensitivities(price, -s1 / (f * r), s2 / (f * f * r * r), s1 / f);
+    }
+
+    public record Sensitivities(double price, double firstDerivative, double secondDerivative,
+                                double timeWeightedPv) {
+    }
 
     public BigDecimal accruedInterest() {
         return accruedInterest;
