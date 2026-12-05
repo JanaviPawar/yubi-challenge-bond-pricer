@@ -46,11 +46,11 @@ Choices:
 Edge cases: leap days, ACT/ACT year splits, 31st rules, 29 Feb start, zero-length stub, settlement on a coupon date or outside bond life, negative/extreme yields, malformed JSON, oversized batch, chunk boundaries.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Environment: Docker (Linux, Java 17.0.12, 12 CPUs, 1.9 GB heap) on Windows 11/WSL2, in-process (no HTTP), best of 3 after JIT warm-up, three runs. Workload: 100,000 synthetic bonds (seed 42): all day counts and frequencies, 30% stubs, half priced from yield, half solved from clean price.
+Environment: Docker (Linux, Java 17.0.12, 12 CPUs, 1.9 GB heap) on Windows 11/WSL2, in-process (no HTTP), best of 3 after JIT warm-up, four runs. Workload: 100,000 synthetic bonds (seed 42): all day counts and frequencies, 30% stubs, half priced from yield, half solved from clean price.
 - Failed requests 0; invariant violations 0; parallel = sequential.
 - Round trips (49,880): max yield error 1.1e-7, limited by 6-dp price input.
-- Latency (1 thread): p50 15.3-15.5 us, p95 56-67 us, p99 99-132 us; max 19-107 ms outliers (not profiled).
-- Throughput: 38.7-43.1k/s sequential; 128-172k/s one task per bond (3.2-4.0x); 234-250k/s chunked (5.4-6.5x). Native JVM, 4 GB heap: variants within 2.4%.
+- Latency (1 thread): p50 15.3-15.5 us, p95 53-67 us, p99 98-132 us; max 18-107 ms outliers (not profiled).
+- Throughput: 38.7-44.3k/s sequential; 128-172k/s one task per bond (3.2-4.0x); 214-250k/s chunked (4.8-6.5x). Native JVM, 4 GB heap: variants within 2.4%.
 
 Not measured: HTTP/JSON overhead; REST endpoint not load-tested.
 
