@@ -35,6 +35,23 @@ public final class PricingContext {
         }
         return pv;
     }
+        /** d(dirty price)/d(yield) per 100 face, analytic. Used by Newton and by duration later. */
+    public double dirtyPriceDerivative(double yield) {
+        double r = 1.0 + yield / frequency;
+        if (!(r > 0.0)) {
+            throw new IllegalArgumentException("yield must be greater than -" + frequency);
+        }
+        double step = 1.0 / r;
+        double discount = Math.pow(r, -nextCouponFraction);
+        double t = nextCouponFraction;
+        double sum = 0.0;
+        for (double cf : flows) {
+            sum += cf * t * discount;
+            discount *= step;
+            t += 1.0;
+        }
+        return -sum / (frequency * r);
+    }
 
     public BigDecimal accruedInterest() {
         return accruedInterest;
