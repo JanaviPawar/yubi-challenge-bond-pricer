@@ -51,6 +51,7 @@ Environment: Docker (Linux, Java 17.0.12, 12 CPUs, 1.9 GB heap) on Windows 11/WS
 - Round trips (49,880): max yield error 1.1e-7, limited by 6-dp price input.
 - Latency (1 thread): p50 15.3-15.5 us, p95 53-67 us, p99 98-132 us; max 18-107 ms outliers (not profiled).
 - Throughput: 38.7-44.3k/s sequential; 128-172k/s one task per bond (3.2-4.0x); 214-250k/s chunked (4.8-6.5x).
+- Native Windows JVM (4 GB heap, two runs): 47-79k/s sequential; 263-419k/s per bond; 254-269k/s chunked.
 
 Not measured: HTTP/JSON overhead; REST endpoint not load-tested.
 
