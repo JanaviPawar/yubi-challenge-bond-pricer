@@ -27,12 +27,13 @@ images cached, plus about 14 s to run. A first-ever build that also pulled the b
 | Command | What it does |
 |---|---|
 | `make run` | Build the image, run the evaluation on sample data |
-| `make test` | Run all 55 tests (needs JDK 17 and Maven 3.9) |
+| `make test` | Run all 60 tests (needs JDK 17 and Maven 3.9) |
 | `make serve` | Start the REST API on port 8080 |
 
 ## REST API
 `POST /api/v1/price` prices one bond; `POST /api/v1/price/batch` prices up to 10,000 (`{"items":[...]}`).
 Provide exactly one of `yield` (annual decimal, 0.08 = 8%) or `cleanPrice` (per 100 face).
+Optional: `endOfMonth` (true applies the end-of-month rule when maturity is a month end), `businessDayConvention`, `holidays`.
 
 ```
 curl -X POST localhost:8080/api/v1/price -H "Content-Type: application/json" -d '{
@@ -75,7 +76,7 @@ sample-data/ sample-bonds.json
 - Accrued interest = period coupon x elapsed/period, measured with the bond's day count.
 - Accrual dates are unadjusted; payment dates follow the business-day rule. Discounting uses accrual dates.
 - "Price elasticity" is implemented as price sensitivity to yield.
-- Not modelled: ex-coupon periods, the US 30/360 end-of-February rule, an explicit end-of-month flag.
+- Not modelled: ex-coupon periods and the US 30/360 end-of-February rule (30/360 here is the bond-basis variant). End-of-month coupon dates are opt-in via `endOfMonth`.
 
 ## Reproducibility
 Spring Boot 3.3.5 parent (pins all managed dependency versions), jqwik 1.9.1, and exact Docker image
