@@ -43,7 +43,7 @@ Choices:
 - clean + accrued = dirty (also after rounding); 0 <= accrued <= one coupon.
 - Schedules contiguous, principal repaid once, stub <= regular coupon; derivatives match finite differences; parallel = sequential.
 
-Edge cases: leap days, ACT/ACT year splits, 31st rules, month-end maturities, zero-length stub, out-of-range settlement, negative/extreme yields, malformed JSON, oversized batches.
+Edge cases: leap days, ACT/ACT year splits, month-end maturities, negative yields, malformed JSON, oversized batches.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 Environment: Docker (Linux, Java 17.0.12, 12 CPUs, 1.9 GB heap) on Windows 11/WSL2, in-process (no HTTP), best of 3 after JIT warm-up, four runs. Workload: 100,000 synthetic bonds (seed 42): all day counts and frequencies, 30% stubs, half priced from yield, half solved from clean price.
