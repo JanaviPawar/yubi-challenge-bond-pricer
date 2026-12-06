@@ -6,7 +6,7 @@ Institution & Roll Identifier: Vellore Institute of Technology | 23BCB0041
 
 GitHub Repository Link: https://github.com/JanaviPawar/yubi-challenge-bond-pricer
 
-Target Commit Hash: TODO-SHA
+Target Commit Hash: 74a9b7d0f9d4d8de0140dea2255645d889c96ca2
 
 ## 1. Problem Definition
 Given a term sheet (face, coupon, frequency, dates, day count, business-day rule, holidays), a settlement date, and a yield or clean price, return clean/dirty price, accrued interest, yield and price sensitivity, deterministically at batch scale. I read "price elasticity" as price sensitivity to yield (duration, convexity, DV01); a demand-curve reading needs data the brief lacks.
