@@ -22,5 +22,15 @@ public record PricingRequest(
         LocalDate settlementDate,
         BigDecimal yield,
         BigDecimal cleanPrice,
-        Set<LocalDate> holidays) {                     // optional
+        Set<LocalDate> holidays,                       // optional
+        Boolean endOfMonth) {                          // optional, defaults to false
+
+    /** Backwards-compatible constructor: endOfMonth not set. */
+    public PricingRequest(BigDecimal faceValue, BigDecimal couponRate, Frequency frequency,
+                          LocalDate issueDate, LocalDate maturityDate, DayCount dayCount,
+                          BusinessDayConvention businessDayConvention, LocalDate settlementDate,
+                          BigDecimal yield, BigDecimal cleanPrice, Set<LocalDate> holidays) {
+        this(faceValue, couponRate, frequency, issueDate, maturityDate, dayCount, businessDayConvention,
+                settlementDate, yield, cleanPrice, holidays, null);
+    }
 }

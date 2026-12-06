@@ -7,6 +7,8 @@ import java.util.Objects;
 
 /**
  * Term sheet of a plain bullet bond. couponRate is an annual decimal rate (0.065 = 6.5%).
+ * endOfMonth: when true and the maturity date is the last day of its month, every coupon date
+ * is moved to the last day of its month (the usual end-of-month rule).
  */
 public record Bond(
         BigDecimal faceValue,
@@ -15,7 +17,8 @@ public record Bond(
         LocalDate issueDate,
         LocalDate maturityDate,
         DayCount dayCount,
-        BusinessDayConvention businessDayConvention) {
+        BusinessDayConvention businessDayConvention,
+        boolean endOfMonth) {
 
     public Bond {
         Objects.requireNonNull(faceValue, "faceValue");
@@ -34,5 +37,11 @@ public record Bond(
         if (!maturityDate.isAfter(issueDate)) {
             throw new IllegalArgumentException("maturityDate must be after issueDate");
         }
+    }
+
+    /** Backwards-compatible constructor: no end-of-month rule. */
+    public Bond(BigDecimal faceValue, BigDecimal couponRate, Frequency frequency, LocalDate issueDate,
+                LocalDate maturityDate, DayCount dayCount, BusinessDayConvention businessDayConvention) {
+        this(faceValue, couponRate, frequency, issueDate, maturityDate, dayCount, businessDayConvention, false);
     }
 }

@@ -49,7 +49,8 @@ public class PricingService {
                 required(r.issueDate(), "issueDate"),
                 required(r.maturityDate(), "maturityDate"),
                 required(r.dayCount(), "dayCount"),
-                r.businessDayConvention() == null ? BusinessDayConvention.NONE : r.businessDayConvention());
+                r.businessDayConvention() == null ? BusinessDayConvention.NONE : r.businessDayConvention(),
+                Boolean.TRUE.equals(r.endOfMonth()));
         LocalDate settlement = required(r.settlementDate(), "settlementDate");
         HolidayCalendar calendar = calendarOf(r.holidays());
 

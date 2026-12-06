@@ -23,14 +23,16 @@ public final class ScheduleGenerator {
         Objects.requireNonNull(calendar, "calendar");
 
         int months = bond.frequency().monthsPerPeriod();
+        // End-of-month rule applies only if the bond opts in AND matures on the last day of a month.
+        boolean endOfMonth = bond.endOfMonth() && isLastDayOfMonth(bond.maturityDate());
 
         // Period end dates, anchored to maturity and generated backwards
-        // (computed from maturity each time, so end-of-month days do not drift).
+        // (computed from maturity each time, so month-end days do not drift).
         List<LocalDate> ends = new ArrayList<>();
         int k = 0;
         LocalDate d;
         while (true) {
-            d = bond.maturityDate().minusMonths((long) k * months);
+            d = periodEnd(bond.maturityDate(), k, months, endOfMonth);
             if (!d.isAfter(bond.issueDate())) {
                 break;
             }
@@ -67,5 +69,14 @@ public final class ScheduleGenerator {
             start = end;
         }
         return List.copyOf(flows);
+    }
+
+    private static LocalDate periodEnd(LocalDate maturity, int k, int months, boolean endOfMonth) {
+        LocalDate d = maturity.minusMonths((long) k * months);
+        return endOfMonth ? d.withDayOfMonth(d.lengthOfMonth()) : d;
+    }
+
+    private static boolean isLastDayOfMonth(LocalDate date) {
+        return date.getDayOfMonth() == date.lengthOfMonth();
     }
 }
